@@ -1521,10 +1521,12 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g transform="translate(831.99,48.31)" stroke="none" fill="rgb(246,247,248)" font-family="sans-serif" font-size="24.00"  text-anchor="middle">
-		<text><tspan font-family="sans-serif" >Editor Size</tspan></text>
+<title>We measure the release editor executable for each platform, excluding shared dependencies.</title>
+		<text cursor="help"><tspan font-family="sans-serif" >Editor Size</tspan></text>
 	</g>
 	<g transform="translate(831.99,84.31)" stroke="none" fill="rgb(246,247,248)" font-family="sans-serif" font-size="24.00"  text-anchor="middle">
-		<text><tspan font-family="sans-serif"  font-size="16.0">Crown Editor binaries, excluding shared dependencies.</tspan><tspan font-size="24.0" dy="0.00"></tspan></text>
+<title>We measure the release editor executable for each platform, excluding shared dependencies.</title>
+		<text cursor="help"><tspan font-family="sans-serif"  font-size="16.0">Crown Editor binaries, excluding shared dependencies.</tspan><tspan font-size="24.0" dy="0.00"></tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">

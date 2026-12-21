@@ -28,13 +28,61 @@ body { max-width: 1400px; margin: 2rem auto; padding: 0 1rem; text-align: center
 h1 { line-height: 1.2; }
 p { color: #b5b8ba; }
 a { color: #71aaf4; }
-object { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 2rem 0; box-sizing: border-box; background: #121415; border: 1px solid #27292b; border-radius: 0.5rem; }
+figure { margin: 2rem 0 3rem; scroll-margin-top: 1rem; }
+object { display: block; width: 100%; aspect-ratio: 16 / 9; box-sizing: border-box; background: #121415; border: 1px solid #27292b; border-radius: 0.5rem; }
+figcaption { margin-top: 0.5rem; text-align: right; font-size: 1rem; }
+figcaption a, footer a { white-space: nowrap; }
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #27292b; color: #b5b8ba; font-size: 1rem; }
 </style>
 <h1>Crown Engine build sizes — Nightly builds</h1>
 <p><a href="../">Stable</a> · <a href="../unstable/">Nightly</a></p>
-<p>Click a legend entry to show or hide a series. Hover over a data point to see its size.</p>
-<object data="plots/deployment.svg" type="image/svg+xml" aria-label="Bundle Size"><a href="plots/deployment.svg">Bundle Size</a></object>
-<object data="plots/runtime-release.svg" type="image/svg+xml" aria-label="Runtime Size"><a href="plots/runtime-release.svg">Runtime Size</a></object>
-<object data="plots/editor.svg" type="image/svg+xml" aria-label="Editor Size"><a href="plots/editor.svg">Editor Size</a></object>
-<object data="plots/archives.svg" type="image/svg+xml" aria-label="Package Sizes"><a href="plots/archives.svg">Package Sizes</a></object>
+<p>Click a legend entry to toggle a series. Hover over a point for its size or the graph title for the measurement method.</p>
+<figure id="bundle">
+<object data="plots/deployment.svg" type="image/svg+xml" aria-label="Bundle Size" aria-description="For release builds of samples/00-empty, we measure the APK on Android and sum the sizes of all regular files in other bundles."><a href="plots/deployment.svg">Bundle Size</a></object>
+<figcaption>
+<a href="#bundle" title="Copy link to graph" aria-live="polite">Link to Graph</a> · <a href="plots/deployment.svg">Open SVG</a> · <a href="plots/deployment.tsv" download>Download TSV</a>
+</figcaption>
+</figure>
+<figure id="runtime">
+<object data="plots/runtime-release.svg" type="image/svg+xml" aria-label="Runtime Size" aria-description="We sum release runtime file sizes, excluding shared dependencies. Web builds include both WebAssembly and JavaScript files."><a href="plots/runtime-release.svg">Runtime Size</a></object>
+<figcaption>
+<a href="#runtime" title="Copy link to graph" aria-live="polite">Link to Graph</a> · <a href="plots/runtime-release.svg">Open SVG</a> · <a href="plots/runtime-release.tsv" download>Download TSV</a>
+</figcaption>
+</figure>
+<figure id="editor">
+<object data="plots/editor.svg" type="image/svg+xml" aria-label="Editor Size" aria-description="We measure the release editor executable for each platform, excluding shared dependencies."><a href="plots/editor.svg">Editor Size</a></object>
+<figcaption>
+<a href="#editor" title="Copy link to graph" aria-live="polite">Link to Graph</a> · <a href="plots/editor.svg">Open SVG</a> · <a href="plots/editor.tsv" download>Download TSV</a>
+</figcaption>
+</figure>
+<figure id="packages">
+<object data="plots/archives.svg" type="image/svg+xml" aria-label="Package Sizes" aria-description="Compressed size is the size of the download. Uncompressed size is the sum of all regular file sizes after extraction."><a href="plots/archives.svg">Package Sizes</a></object>
+<figcaption>
+<a href="#packages" title="Copy link to graph" aria-live="polite">Link to Graph</a> · <a href="plots/archives.svg">Open SVG</a> · <a href="plots/archives.tsv" download>Download TSV</a>
+</figcaption>
+</figure>
+<footer>
+<a href="https://github.com/crownengine/stats.crownengine.org">Measurement repository</a> · <a href="https://github.com/crownengine/stats.crownengine.org/tree/master/data/unstable">Source CSVs</a> ·
+<a href="https://github.com/crownengine/stats.crownengine.org/blob/master/run-stats.sh">Measurement script</a> · <a href="https://github.com/crownengine/stats.crownengine.org/blob/master/plot.sh">Plotting script</a>
+</footer>
+<script>
+document.querySelectorAll('figcaption a[href^="#"]').forEach(link => {
+  const label = link.textContent;
+  let timer;
+  link.addEventListener('click', async event => {
+    if (!navigator.clipboard || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText('https://stats.crownengine.org/unstable/' + link.hash);
+    } catch {
+      location.hash = link.hash;
+      return;
+    }
+    link.textContent = 'Link copied';
+    clearTimeout(timer);
+    timer = setTimeout(() => link.textContent = label, 1500);
+  });
+});
+</script>
 </html>

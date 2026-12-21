@@ -3141,10 +3141,12 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g transform="translate(831.99,48.31)" stroke="none" fill="rgb(246,247,248)" font-family="sans-serif" font-size="24.00"  text-anchor="middle">
-		<text><tspan font-family="sans-serif" >Package Sizes</tspan></text>
+<title>Compressed size is the size of the download. Uncompressed size is the sum of all regular file sizes after extraction.</title>
+		<text cursor="help"><tspan font-family="sans-serif" >Package Sizes</tspan></text>
 	</g>
 	<g transform="translate(831.99,84.31)" stroke="none" fill="rgb(246,247,248)" font-family="sans-serif" font-size="24.00"  text-anchor="middle">
-		<text><tspan font-family="sans-serif"  font-size="16.0"><a xlink:href="https://crownengine.org/download" target="_blank">Full Crown package</a>, compressed and extracted.</tspan><tspan font-size="24.0" dy="0.00"></tspan></text>
+<title>Compressed size is the size of the download. Uncompressed size is the sum of all regular file sizes after extraction.</title>
+		<text cursor="help"><tspan font-family="sans-serif"  font-size="16.0"><a xlink:href="https://crownengine.org/download" target="_blank">Full Crown package</a>, compressed and extracted.</tspan><tspan font-size="24.0" dy="0.00"></tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">

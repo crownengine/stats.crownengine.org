@@ -2067,10 +2067,12 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g transform="translate(831.99,48.31)" stroke="none" fill="rgb(246,247,248)" font-family="sans-serif" font-size="24.00"  text-anchor="middle">
-		<text><tspan font-family="sans-serif" >Bundle Size</tspan></text>
+<title>For release builds of samples/00-empty, we measure the APK on Android and sum the sizes of all regular files in other bundles.</title>
+		<text cursor="help"><tspan font-family="sans-serif" >Bundle Size</tspan></text>
 	</g>
 	<g transform="translate(831.99,84.31)" stroke="none" fill="rgb(246,247,248)" font-family="sans-serif" font-size="24.00"  text-anchor="middle">
-		<text><tspan font-family="sans-serif"  font-size="16.0">Release bundle of an empty project (<a xlink:href="https://github.com/crownengine/crown/tree/master/samples/00-empty" target="_blank">samples/00-empty</a>).</tspan><tspan font-size="24.0" dy="0.00"></tspan></text>
+<title>For release builds of samples/00-empty, we measure the APK on Android and sum the sizes of all regular files in other bundles.</title>
+		<text cursor="help"><tspan font-family="sans-serif"  font-size="16.0">Release bundle of an empty project (<a xlink:href="https://github.com/crownengine/crown/tree/master/samples/00-empty" target="_blank">samples/00-empty</a>).</tspan><tspan font-size="24.0" dy="0.00"></tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
