@@ -24,6 +24,8 @@ output=${1:-$root/site}
 data_directory=$root/data
 xlabel=Release
 builds='stable releases'
+page_title='Crown Engine build sizes — Stable releases'
+page_url=https://stats.crownengine.org/
 site_path=.
 if test "$unstable" -eq 1
 then
@@ -31,6 +33,8 @@ then
 	data_directory=$data_directory/unstable
 	xlabel=Build
 	builds='nightly builds'
+	page_title='Crown Engine build sizes — Nightly builds'
+	page_url=${page_url}unstable/
 	site_path=..
 fi
 mkdir -p "$output/plots" "$root/trash" || exit 1
@@ -156,13 +160,21 @@ ink='#f6f7f8'
 muted='#b5b8ba'
 brand='#71aaf4'
 
-cat >"$work/index.html" <<-EOF
+page_description="Compare runtime, editor, package, and empty project bundle sizes across $builds of Crown Engine."
+cat >"$work/head.html" <<-EOF
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare runtime, editor, package, and empty project bundle sizes across $builds of Crown Engine.">
-<title>Crown Build Sizes</title>
+<title>$page_title</title>
+<meta name="description" content="$page_description">
+<link rel="canonical" href="$page_url">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$page_title">
+<meta property="og:description" content="$page_description">
+<meta property="og:url" content="$page_url">
+EOF
+cat >"$work/index.html" <<-EOF
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBZD4B34QJ"></script>
 <script>
@@ -180,7 +192,7 @@ p { color: $muted; }
 a { color: $brand; }
 object { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 2rem 0; box-sizing: border-box; background: $surface; border: 1px solid $line; border-radius: 0.5rem; }
 </style>
-<h1>Crown Build Sizes</h1>
+<h1>$page_title</h1>
 <p><a href="$site_path/">Stable</a> · <a href="$site_path/unstable/">Nightly</a></p>
 <p>Click a legend entry to show or hide a series. Hover over a data point to see its size.</p>
 EOF
@@ -253,6 +265,28 @@ do
 	' "$table" >>"$work/plot.gnuplot" || exit 1
 	printf "plot for [c=2:*] '%s.tsv' using 0:(column(c)/1048576.0):xticlabels(1) with linespoints linestyle (c - 1) title columnheader(c), for [c=2:*] '%s.tsv' using 0:(column(c)/1048576.0):(sprintf('%%.2f MiB', column(c)/1048576.0)) with labels hypertext point pointtype 7 pointsize 0.9 linecolor rgb '#ff000000' font 'sans-serif,18' notitle\n" \
 		"$name" "$name" >>"$work/plot.gnuplot" || exit 1
+	# Render the first chart as a static preview for shared links.
+	if test ! -f "$work/preview.png"
+	then
+		cat >>"$work/plot.gnuplot" <<-EOF
+		set terminal pngcairo size 1600,840 font 'sans-serif,14' background '$surface'
+		set output 'preview.png'
+		set title "$page_title\n{/=16 $title}" offset 0,1.6 font ',24' textcolor rgb '$ink'
+		set tmargin at screen 0.78
+		set rmargin at screen 0.95
+		set bmargin
+		unset xlabel
+		set xtics rotate by -70 font ',10'
+		set key at screen 0.51,0.86 center top horizontal nobox offset 0,0 font ',15'
+		replot
+		EOF
+		cat >>"$work/head.html" <<-EOF
+		<meta property="og:image" content="${page_url}plots/preview.png">
+		<meta property="og:image:alt" content="Crown Engine $title across $builds">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:image" content="${page_url}plots/preview.png">
+		EOF
+	fi
 	(cd "$work" && gnuplot plot.gnuplot) || exit 1
 	# Style the SVG links, tooltips, legend, and controls.
 	awk -v ink="$ink" -v surface="$surface" -v muted="$muted" -v brand="$brand" '
@@ -322,12 +356,12 @@ do
 done
 printf '</html>\n' >>"$work/index.html" || exit 1
 rm -f "$output/plots/runtime-debug.svg" "$output/plots/runtime-development.svg" || exit 1
-for svg in "$work"/*.svg
+for plot in "$work"/*.svg "$work/preview.png"
 do
-	test -f "$svg" || continue
-	cp "$svg" "$output/plots/" || exit 1
+	test -f "$plot" || continue
+	cp "$plot" "$output/plots/" || exit 1
 done
-cp "$work/index.html" "$output/index.html" || exit 1
+cat "$work/head.html" "$work/index.html" >"$output/index.html" || exit 1
 : >"$output/.nojekyll"
 echo "Generated $output/index.html"
 if test "$unstable" -eq 0
