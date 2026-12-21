@@ -1,4 +1,4 @@
-# Crown Stats
+# [Crown Stats](https://stats.crownengine.org)
 
 Measure Crown build sizes and generate plots.
 
