@@ -1,5 +1,7 @@
 # [Crown Stats](https://stats.crownengine.org)
 
+[Stable build sizes](https://stats.crownengine.org/) · [Nightly build sizes](https://stats.crownengine.org/unstable/) · [CSV measurements](https://github.com/crownengine/stats.crownengine.org/tree/master/data) · [Crown Engine source](https://github.com/crownengine/crown)
+
 Measure Crown build sizes and generate plots.
 
 Requires curl, tar, unzip, and gnuplot.
