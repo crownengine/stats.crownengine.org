@@ -23,12 +23,14 @@ root=$(CDPATH='' cd "$root" && pwd) || exit 1
 output=${1:-$root/site}
 data_directory=$root/data
 xlabel=Release
+builds='stable releases'
 site_path=.
 if test "$unstable" -eq 1
 then
 	output=${1:-$root/site/unstable}
 	data_directory=$data_directory/unstable
 	xlabel=Build
+	builds='nightly builds'
 	site_path=..
 fi
 mkdir -p "$output/plots" "$root/trash" || exit 1
@@ -159,6 +161,7 @@ cat >"$work/index.html" <<-EOF
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare runtime, editor, package, and empty project bundle sizes across $builds of Crown Engine.">
 <title>Crown Build Sizes</title>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBZD4B34QJ"></script>
