@@ -20,6 +20,7 @@ case "$0" in
 *) root=. ;;
 esac
 root=$(CDPATH='' cd "$root" && pwd) || exit 1
+repository=https://github.com/crownengine/stats.crownengine.org
 output=${1:-$root/site}
 data_directory=$root/data
 xlabel=Release
@@ -37,11 +38,13 @@ then
 	page_url=${page_url}unstable/
 	site_path=..
 fi
+data_path=${data_directory#"$root"/}
 mkdir -p "$output/plots" "$root/trash" || exit 1
 output=$(CDPATH='' cd "$output" && pwd) || exit 1
 work=$(mktemp -d "$root/trash/plot.XXXXXX") || exit 1
 trap 'rm -rf "$work"' 0
 trap 'exit 130' 1 2 3 15
+mkdir "$work/plots" || exit 1
 LC_ALL=C
 export LC_ALL
 
@@ -190,35 +193,58 @@ body { max-width: 1400px; margin: 2rem auto; padding: 0 1rem; text-align: center
 h1 { line-height: 1.2; }
 p { color: $muted; }
 a { color: $brand; }
-object { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 2rem 0; box-sizing: border-box; background: $surface; border: 1px solid $line; border-radius: 0.5rem; }
+figure { margin: 2rem 0 3rem; scroll-margin-top: 1rem; }
+object { display: block; width: 100%; aspect-ratio: 16 / 9; box-sizing: border-box; background: $surface; border: 1px solid $line; border-radius: 0.5rem; }
+figcaption { margin-top: 0.5rem; text-align: right; font-size: 1rem; }
+figcaption a, footer a { white-space: nowrap; }
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid $line; color: $muted; font-size: 1rem; }
 </style>
 <h1>$page_title</h1>
 <p><a href="$site_path/">Stable</a> · <a href="$site_path/unstable/">Nightly</a></p>
-<p>Click a legend entry to show or hide a series. Hover over a data point to see its size.</p>
+<p>Click a legend entry to toggle a series. Hover over a point for its size or the graph title for the measurement method.</p>
 EOF
 
 if test ! -s "$work/measurements.tsv"
 then
 	printf '<p>No unstable build data yet.</p>\n' >>"$work/index.html" || exit 1
 fi
-for table in "$work"/deployment.tsv "$work"/runtime-*.tsv "$work"/editor.tsv "$work"/archives.tsv
+# Only qualify runtime links when multiple configurations are plotted.
+set -- "$work"/runtime-*.tsv
+for table in "$work"/deployment.tsv "$@" "$work"/editor.tsv "$work"/archives.tsv
 do
 	test -f "$table" || continue
 	name=${table##*/}
 	name=${name%.tsv}
 	case "$name" in
-	deployment) title='Bundle Size' ;;
-	runtime-release) title='Runtime Size' ;;
-	runtime-*) title="Runtime Size (${name#runtime-})" ;;
-	editor) title='Editor Size' ;;
-	archives) title='Package Sizes' ;;
-	esac
-	case "$name" in
-	deployment) description='Release bundle of an empty project (samples/00-empty).' ;;
-	runtime-release) description='Crown Runtime binaries in release configuration, excluding shared dependencies.' ;;
-	runtime-*) description='Crown Runtime binaries, excluding shared dependencies.' ;;
-	editor) description='Crown Editor binaries, excluding shared dependencies.' ;;
-	archives) description='Full Crown package, compressed and extracted.' ;;
+	deployment)
+		fragment=bundle
+		title='Bundle Size'
+		description='Release bundle of an empty project (samples/00-empty).'
+		method='For release builds of samples/00-empty, we measure the APK on Android and sum the sizes of all regular files in other bundles.'
+		;;
+	runtime-*)
+		fragment=runtime
+		title='Runtime Size'
+		if test "$#" -gt 1
+		then
+			fragment=$name
+			title="Runtime Size (${name#runtime-})"
+		fi
+		description="Crown Runtime binaries in ${name#runtime-} configuration, excluding shared dependencies."
+		method="We sum ${name#runtime-} runtime file sizes, excluding shared dependencies. Web builds include both WebAssembly and JavaScript files."
+		;;
+	editor)
+		fragment=editor
+		title='Editor Size'
+		description='Crown Editor binaries, excluding shared dependencies.'
+		method='We measure the release editor executable for each platform, excluding shared dependencies.'
+		;;
+	archives)
+		fragment=packages
+		title='Package Sizes'
+		description='Full Crown package, compressed and extracted.'
+		method='Compressed size is the size of the download. Uncompressed size is the sum of all regular file sizes after extraction.'
+		;;
 	esac
 	cat >"$work/plot.gnuplot" <<-EOF
 	set terminal svg size 1600,900 dynamic mouse standalone enhanced font 'sans-serif,18' background '$surface'
@@ -266,11 +292,11 @@ do
 	printf "plot for [c=2:*] '%s.tsv' using 0:(column(c)/1048576.0):xticlabels(1) with linespoints linestyle (c - 1) title columnheader(c), for [c=2:*] '%s.tsv' using 0:(column(c)/1048576.0):(sprintf('%%.2f MiB', column(c)/1048576.0)) with labels hypertext point pointtype 7 pointsize 0.9 linecolor rgb '#ff000000' font 'sans-serif,18' notitle\n" \
 		"$name" "$name" >>"$work/plot.gnuplot" || exit 1
 	# Render the first chart as a static preview for shared links.
-	if test ! -f "$work/preview.png"
+	if test ! -f "$work/plots/preview.png"
 	then
 		cat >>"$work/plot.gnuplot" <<-EOF
 		set terminal pngcairo size 1600,840 font 'sans-serif,14' background '$surface'
-		set output 'preview.png'
+		set output 'plots/preview.png'
 		set title "$page_title\n{/=16 $title}" offset 0,1.6 font ',24' textcolor rgb '$ink'
 		set tmargin at screen 0.78
 		set rmargin at screen 0.95
@@ -289,13 +315,18 @@ do
 	fi
 	(cd "$work" && gnuplot plot.gnuplot) || exit 1
 	# Style the SVG links, tooltips, legend, and controls.
-	awk -v ink="$ink" -v surface="$surface" -v muted="$muted" -v brand="$brand" '
+	awk -v ink="$ink" -v surface="$surface" -v muted="$muted" -v brand="$brand" \
+		-v title="$title" -v description="$description" -v method="$method" '
 		# Older gnuplot scripts embed a CDATA terminator in a JavaScript string.
 		{ gsub(/"]]>"/, "\"]]]]><![CDATA[>\"") }
-		/<text>.*samples\/00-empty/ {
+		/<text>/ && (index($0, title) || index($0, description)) {
+			print "<title>" method "</title>"
+			sub(/<text>/, "<text cursor=\"help\">")
+		}
+		/<text.*samples\/00-empty/ {
 			sub(/samples\/00-empty/, "<a xlink:href=\"https://github.com/crownengine/crown/tree/master/samples/00-empty\" target=\"_blank\">samples/00-empty</a>")
 		}
-		/<text>.*Full Crown package/ {
+		/<text.*Full Crown package/ {
 			sub(/Full Crown package/, "<a xlink:href=\"https://crownengine.org/download\" target=\"_blank\">Full Crown package</a>")
 		}
 		# Reference the plot for the blurred legend backdrop.
@@ -349,18 +380,46 @@ do
 			print "]]></script>"
 		}
 		{ print }
-	' "$work/$name.svg" >"$work/$name.svg.tmp" || exit 1
-	mv "$work/$name.svg.tmp" "$work/$name.svg" || exit 1
-	printf '<object data="plots/%s.svg" type="image/svg+xml" aria-label="%s"><a href="plots/%s.svg">%s</a></object>\n' \
-		"$name" "$title" "$name" "$title" >>"$work/index.html" || exit 1
+	' "$work/$name.svg" >"$work/plots/$name.svg" || exit 1
+	cat >>"$work/index.html" <<-EOF
+	<figure id="$fragment">
+	<object data="plots/$name.svg" type="image/svg+xml" aria-label="$title" aria-description="$method"><a href="plots/$name.svg">$title</a></object>
+	<figcaption>
+	<a href="#$fragment" title="Copy link to graph" aria-live="polite">Link to Graph</a> · <a href="plots/$name.svg">Open SVG</a> · <a href="plots/$name.tsv" download>Download TSV</a>
+	</figcaption>
+	</figure>
+	EOF
+	mv "$table" "$work/plots/" || exit 1
 done
-printf '</html>\n' >>"$work/index.html" || exit 1
+cat >>"$work/index.html" <<-EOF
+<footer>
+<a href="$repository">Measurement repository</a> · <a href="$repository/tree/master/$data_path">Source CSVs</a> ·
+<a href="$repository/blob/master/run-stats.sh">Measurement script</a> · <a href="$repository/blob/master/plot.sh">Plotting script</a>
+</footer>
+<script>
+document.querySelectorAll('figcaption a[href^="#"]').forEach(link => {
+  const label = link.textContent;
+  let timer;
+  link.addEventListener('click', async event => {
+    if (!navigator.clipboard || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText('$page_url' + link.hash);
+    } catch {
+      location.hash = link.hash;
+      return;
+    }
+    link.textContent = 'Link copied';
+    clearTimeout(timer);
+    timer = setTimeout(() => link.textContent = label, 1500);
+  });
+});
+</script>
+</html>
+EOF
 rm -f "$output/plots/runtime-debug.svg" "$output/plots/runtime-development.svg" || exit 1
-for plot in "$work"/*.svg "$work/preview.png"
-do
-	test -f "$plot" || continue
-	cp "$plot" "$output/plots/" || exit 1
-done
+cp -R "$work/plots/." "$output/plots/" || exit 1
 cat "$work/head.html" "$work/index.html" >"$output/index.html" || exit 1
 : >"$output/.nojekyll"
 echo "Generated $output/index.html"
