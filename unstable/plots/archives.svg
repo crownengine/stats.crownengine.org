@@ -1170,7 +1170,7 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 <g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<path stroke='rgb(252, 198,  36)'  d='M112.00,547.13 L187.79,547.13 L263.58,543.34 L339.37,543.34 L415.16,543.32 L490.94,543.32 L566.73,543.31 L642.52,543.32
 		L718.31,542.75 L794.10,542.75 L869.89,542.75 L945.68,542.22 L1021.47,542.22 L1097.26,542.22 L1173.05,542.22 L1248.83,542.21
-		L1324.62,542.21 L1400.41,542.21 L1476.20,542.21 L1551.99,542.33  '/>	<use xlink:href='#gpPt6' transform='translate(112.00,547.13) scale(4.72)' color='rgb(252, 198,  36)'/>
+		L1324.62,542.21 L1400.41,542.21 L1476.20,542.21 L1551.99,542.34  '/>	<use xlink:href='#gpPt6' transform='translate(112.00,547.13) scale(4.72)' color='rgb(252, 198,  36)'/>
 	<use xlink:href='#gpPt6' transform='translate(187.79,547.13) scale(4.72)' color='rgb(252, 198,  36)'/>
 	<use xlink:href='#gpPt6' transform='translate(263.58,543.34) scale(4.72)' color='rgb(252, 198,  36)'/>
 	<use xlink:href='#gpPt6' transform='translate(339.37,543.34) scale(4.72)' color='rgb(252, 198,  36)'/>
@@ -1189,7 +1189,7 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 	<use xlink:href='#gpPt6' transform='translate(1324.62,542.21) scale(4.72)' color='rgb(252, 198,  36)'/>
 	<use xlink:href='#gpPt6' transform='translate(1400.41,542.21) scale(4.72)' color='rgb(252, 198,  36)'/>
 	<use xlink:href='#gpPt6' transform='translate(1476.20,542.21) scale(4.72)' color='rgb(252, 198,  36)'/>
-	<use xlink:href='#gpPt6' transform='translate(1551.99,542.33) scale(4.72)' color='rgb(252, 198,  36)'/>
+	<use xlink:href='#gpPt6' transform='translate(1551.99,542.34) scale(4.72)' color='rgb(252, 198,  36)'/>
 </g>
 	</g>
 	<g id="gnuplot_plot_4" ><title>linux-x64-tar.gz-uncompressed</title>
@@ -1222,7 +1222,7 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 <g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<path stroke='rgb(  0, 164, 239)'  d='M112.00,533.86 L187.79,533.86 L263.58,530.08 L339.37,530.08 L415.16,530.07 L490.94,530.07 L566.73,530.07 L642.52,530.07
 		L718.31,530.75 L794.10,530.75 L869.89,530.97 L945.68,530.51 L1021.47,530.51 L1097.26,530.51 L1173.05,530.51 L1248.83,530.51
-		L1324.62,530.49 L1400.41,530.49 L1476.20,530.49 L1551.99,530.61  '/>	<use xlink:href='#gpPt6' transform='translate(112.00,533.86) scale(4.72)' color='rgb(  0, 164, 239)'/>
+		L1324.62,530.49 L1400.41,530.49 L1476.20,530.49 L1551.99,530.60  '/>	<use xlink:href='#gpPt6' transform='translate(112.00,533.86) scale(4.72)' color='rgb(  0, 164, 239)'/>
 	<use xlink:href='#gpPt6' transform='translate(187.79,533.86) scale(4.72)' color='rgb(  0, 164, 239)'/>
 	<use xlink:href='#gpPt6' transform='translate(263.58,530.08) scale(4.72)' color='rgb(  0, 164, 239)'/>
 	<use xlink:href='#gpPt6' transform='translate(339.37,530.08) scale(4.72)' color='rgb(  0, 164, 239)'/>
@@ -1241,7 +1241,7 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 	<use xlink:href='#gpPt6' transform='translate(1324.62,530.49) scale(4.72)' color='rgb(  0, 164, 239)'/>
 	<use xlink:href='#gpPt6' transform='translate(1400.41,530.49) scale(4.72)' color='rgb(  0, 164, 239)'/>
 	<use xlink:href='#gpPt6' transform='translate(1476.20,530.49) scale(4.72)' color='rgb(  0, 164, 239)'/>
-	<use xlink:href='#gpPt6' transform='translate(1551.99,530.61) scale(4.72)' color='rgb(  0, 164, 239)'/>
+	<use xlink:href='#gpPt6' transform='translate(1551.99,530.60) scale(4.72)' color='rgb(  0, 164, 239)'/>
 </g>
 	</g>
 	<g id="gnuplot_plot_6" ><title>windows-x64-zip-uncompressed</title>
@@ -1643,7 +1643,7 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g onmousemove="gnuplot_svg.showHypertext(evt,'111.90 MiB')" onmouseout="gnuplot_svg.hideHypertext()"><title> </title>
-	<use xlink:href='#gpPt6' transform='translate(1551.99,542.33) scale(6.08)' color='rgb(  0,   0,   0)' opacity='0.00'/></g>
+	<use xlink:href='#gpPt6' transform='translate(1551.99,542.34) scale(6.08)' color='rgb(  0,   0,   0)' opacity='0.00'/></g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
@@ -1891,7 +1891,7 @@ onclick="gnuplot_svg.toggleCoordBox(evt)"  onmousemove="gnuplot_svg.moveCoordBox
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g onmousemove="gnuplot_svg.showHypertext(evt,'118.61 MiB')" onmouseout="gnuplot_svg.hideHypertext()"><title> </title>
-	<use xlink:href='#gpPt6' transform='translate(1551.99,530.61) scale(6.08)' color='rgb(  0,   0,   0)' opacity='0.00'/></g>
+	<use xlink:href='#gpPt6' transform='translate(1551.99,530.60) scale(6.08)' color='rgb(  0,   0,   0)' opacity='0.00'/></g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
